@@ -1,3 +1,3 @@
-# Provenance
+# 数据来源与授权
 
-For the inputs and verifier evidence, record the original source or acquisition record, version or checksum, license or permission, and preprocessing or anonymization steps. Identify which records are measurements, simulation outputs, literature values or synthetic references. Record which files and source links are safe to expose, and keep holdouts, answer-revealing mappings and restricted sources private.
+对输入数据和判分依据，记录原始来源或采集记录、版本或校验值、许可证或授权，以及预处理和匿名化过程。标明数据是实测、模拟输出、文献数值还是合成参考。注明哪些文件和链接可以公开。留出数据、能揭示答案的映射和受限来源由评测方保管。

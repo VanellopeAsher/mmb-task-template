@@ -1,7 +1,7 @@
-# Independent verifier
+# 独立判分
 
-Run `test.sh` in the separate verifier environment. Read the artifacts declared in `task.toml` at the paths specified in `problem.md`. Check the scientific results against the evidence and rule in `authoring/rubric.yaml`. Accept equivalent valid results and apply task-specific tolerances. For feedback tasks, use evaluator-controlled logs for checks that depend on actual tool calls or budget use.
+`test.sh` 是判分启动入口。实际判断逻辑可由它调用 Python 等程序完成。判分环境与智能体环境隔离。读取 `task.toml` 声明的产物，文件路径和格式按 `problem.md`。依据 `authoring/rubric.yaml` 中的规则核对科学结果，应用适用的容差和等价答案规则。需要核查接口调用或查询预算时，使用评测方保存的日志。
 
-Write binary reward to `/logs/verifier/reward.txt`. Write `1` when all required checks pass and `0` for an incorrect, missing or malformed submission. Preserve diagnostic scores separately where useful. Keep private fixtures and verifier code in this directory, with access to the agent's submitted artifacts only as needed. Validate the reference submission, no submission and a well-formed scientific wrong answer against the same version. Use the recorded reward and logs to verify each case.
+将正式得分写入 `/logs/verifier/reward.txt`。所有必检项通过写 `1`，答卷错误、缺失或格式无效写 `0`。需要时另存分项得分。将判分代码和私有参考数据放在本目录，按需读取智能体提交的产物。用同版本的参考答卷、空提交和格式正确的科学错答试跑，并核对实际得分与日志。
 
-The blank entry point writes `0` and exits nonzero so that an unfinished verifier is visible.
+空白模板的入口写出 `0`，并用非零退出码标明判分程序待填写。

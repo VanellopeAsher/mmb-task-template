@@ -1,4 +1,4 @@
-# Harbor task configuration. Replace these example limits with measured values.
+# Harbor 任务配置。按实测需要调整这些示例资源限制。
 schema_version = "1.0"
 artifacts = ["/workspace/results/"]
 
@@ -9,12 +9,12 @@ authors = []
 keywords = []
 
 [metadata]
-task_id = "REPLACE_WITH_UNIQUE_TASK_ID" # Match the task directory name.
+task_id = "REPLACE_WITH_UNIQUE_TASK_ID" # 与任务目录名一致。
 domain = "REPLACE_WITH_SCIENTIFIC_DOMAIN"
 field = "REPLACE_WITH_FIELD"
 subfield = "REPLACE_WITH_SUBFIELD"
 tags = []
-# Use all applicable codes listed in README.md.
+# 填写 README.md 中所有适用的分类编号。
 material_types = []
 research_tasks = []
 
@@ -34,4 +34,4 @@ cpus = 2
 memory_mb = 4096
 storage_mb = 10240
 gpus = 0
-network_mode = "no-network" # Review access needs against the target harness.
+network_mode = "no-network" # 按任务需要和评测环境核对网络访问设置。

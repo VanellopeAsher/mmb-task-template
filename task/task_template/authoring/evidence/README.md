@@ -1,3 +1,5 @@
-# Validation and review evidence
+# 验证与复核记录
 
-Record the frozen task version, environment, commands, artifact locations and actual rewards. Retain a valid submission, an empty submission and a well-formed scientific wrong answer that challenges a core result. Add relevant tolerance, equivalence and shortcut cases. Store independent evidence behind the expected results, including applicable conditions, uncertainty and how discrepancies were resolved. A fixture test establishes verifier behavior. Link the same-version reference trajectory and its run artifacts as evidence of solvability.
+记下锁定的题包版本、运行环境、执行命令、产物位置和实际得分。保留通过的答卷、空提交，以及一份格式正确但核心科学结论错误的答卷。按题目情况补充容差边界、等价答案或得分捷径的测试。
+
+记录支持预期结果的独立依据、适用条件和不确定性。如不同来源有出入，说明如何处理。附上同版本的参考解轨迹和实际运行产物，方便复核题目是否能解。用预填答案试跑时，记录它检验了哪些判分行为。

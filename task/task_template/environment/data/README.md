@@ -1,3 +1,3 @@
-# Input data
+# 输入数据
 
-For each agent-visible dataset, list its file path, scientific meaning, version, units, schema, ID mapping and conditions of use. Document any preprocessing relevant to interpretation. Put detailed source records and permissions in `authoring/provenance/` when they would reveal hidden labels or restricted sources. For tasks with a holdout or feedback service, explain the visible inputs and response schema here and keep withheld data outside the agent environment.
+逐项写明智能体可见数据的文件路径、科学含义、版本、单位、字段、编号映射和适用条件。说明影响解读的预处理步骤。可能泄露隐藏标签或涉及受限来源的细节放在 `authoring/provenance/`。使用留出数据或实验反馈时，在这里说明可见输入和返回字段，留出数据由评测方保管。

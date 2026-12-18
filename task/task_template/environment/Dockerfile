@@ -1,11 +1,9 @@
-# Agent's reproducible scientific environment. Pin the base image by digest and
-# install only the software required by this task before accepting a live task.
+# 智能体运行环境。正式提交前固定基础镜像版本，并安装题目所需软件。
 FROM python:3.11-slim
 
 WORKDIR /workspace
 
-# Add pinned packages and task tools here. Copy only agent-visible inputs;
-# never copy solution/, tests/, or authoring/ into this image.
+# 在这里安装固定版本的依赖和工具。镜像只包含智能体可见的文件。
 COPY data/ /workspace/data/
 COPY tools/ /workspace/tools/
 

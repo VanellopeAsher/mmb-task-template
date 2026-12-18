@@ -1,4 +1,4 @@
-# Standalone verifier build. Pin the base image and dependencies for the task.
+# 独立判分环境。正式提交前固定基础镜像和依赖版本。
 FROM python:3.11-slim
 
 WORKDIR /tests

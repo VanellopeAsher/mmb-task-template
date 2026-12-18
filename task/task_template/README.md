@@ -1,37 +1,37 @@
-# Submit a MatterMysteryBench task
+# MatterMysteryBench 完整题目提交模板
 
-Copy this directory to `task/<task-id>/`. Use the same stable ID in the directory name, `metadata.task_id` and `task.name` (as `mattermysterybench/<task-id>`). Replace the bracketed prompts and `REPLACE_...` values, and remove template instructions from the agent-facing files. Use one frozen task version for the problem, inputs, tool access, reference solution and scoring evidence.
+将本目录复制到 `task/<task-id>/`。目录名和 `task.toml` 的 `metadata.task_id` 使用同一个题目编号，`task.name` 填 `mattermysterybench/<task-id>`。填完方括号和 `REPLACE_...` 占位内容后，删掉给出题人的填写提示。题面、数据、工具、参考解和判分记录都要对应同一个锁定版本。
 
-| Path | What to submit | Who gets it |
+| 文件或目录 | 放什么 | 谁可以看 |
 | --- | --- | --- |
-| `problem.md` | A self-contained scientific question, constraints and deliverable contract | Agent and evaluator |
-| `environment/` | Available inputs, tools, usage instructions and resource limits | Agent and evaluator |
-| `task.toml` | Task ID, catalog metadata, runtime settings and artifact paths | Evaluation harness |
-| `solution/reference_solution.md` | The standard expert trajectory and resulting answer | Evaluator only |
-| `solution/solve.sh` | The executable reference entry point | Evaluator only |
-| `tests/` | Isolated verifier and any private reference fixtures it needs | Evaluator only |
-| `authoring/` | Scientific rationale, sources, rubric and versioned validation evidence | Evaluator only |
+| `problem.md` | 科学问题、任务条件和答卷要求 | 智能体和评测方 |
+| `environment/` | 输入数据、可用工具、调用方法和资源限制 | 智能体和评测方 |
+| `task.toml` | 题目编号、分类、运行配置和产物路径 | 评测程序 |
+| `reference_solution/reference_solution.md` | 专家逐步解题轨迹和最终结果 | 评测方 |
+| `reference_solution/solve.sh` | 生成参考答卷的入口脚本 | 评测方 |
+| `tests/` | 判分程序及所需的私有参考数据 | 评测方 |
+| `authoring/` | 科学背景、数据来源、评分规则和复核记录 | 评测方 |
 
-## Define the scientific task
+## 写题面和答卷要求
 
-Start with a real materials or chemistry research question. State the scientific judgment the agent must make, the evidence available, and the scope within which the conclusion can be supported. Specify fixed conditions, constraints and budgets. Give the agent room to choose how to solve and validate the result. A fixed model or objective is appropriate when the agent still makes meaningful choices about modeling, computation, evidence or verification.
+从真实材料或化学研究问题出发，讲清楚要做什么科学判断、有哪些证据、结论适用于什么条件。写明固定条件、限制和预算，给智能体留出选择求解与验证方法的空间。题目可以指定模型或目标，例如给定物理模型后，由智能体选择计算设置和验证方式。
 
-Choose deliverables that capture the scientific work. Use the task's own schema and file names, such as a JSON decision, a CSV prediction table, or structured results with supporting figures, structures or run artifacts. Specify which outputs are required, their paths, fields, units, ID rules, and the acceptance conditions that the agent needs to know.
+按任务需要选择答卷形式，例如 JSON 决策结果、CSV 预测表，或附有图、结构文件和计算日志的结果。写清必交文件的路径、字段、单位和编号规则，以及适用的验收条件。
 
-Describe how the agent gets evidence. Fixed data need readable inputs and clear conditions. Simulations need runnable tools, relevant starting parameters and a feasible compute budget. Historical experimental replay needs a documented query interface, a per-run budget, private holdout results and evaluator-controlled query records. Name the evidence source accurately in the prompt.
+说明证据从哪来。固定数据要能读取，测量或计算条件要说清楚。模拟题要提供可运行的工具、起始参数和可行的计算预算。使用历史实验回放时，要说明查询接口、次数或成本、哪些结果会留给判分，以及查询记录如何由评测方保存。
 
-## Classify the task
+## 填分类
 
-In `task.toml`, use the current MMB material and research-task codes. Assign every applicable label on each axis based on what the task actually studies or asks the agent to deliver.
+在 `task.toml` 中，按题目实际研究的材料和要求交付的研发结果，分别填写所有适用的标签。
 
-- Materials: M1 all-inorganic discrete species, M2 discrete metal–organic compounds, M3 organometallic species, M4 organic small molecules, M5 polymers, M6 biomacromolecules, M7 inorganic extended solids, M8 organic extended solids, M9 metal–organic extended solids, M10 composites and hybrids, M11 material type unspecified.
-- Research tasks: T1 composition and structure design, T2 synthesis routes and condition optimization, T3 processing and forming, T4 structural and compositional characterization, T5 property prediction and method evaluation, T6 mechanism and failure diagnosis, T7 structure–property relationships and testing general trends, T8 iterative optimization and closed-loop decisions, T9 application validation and in-service assessment.
+- 材料组分类型为 M1 全无机离散物种，M2 金属–有机离散配合物，M3 有机金属物种，M4 有机小分子，M5 聚合物，M6 生物大分子，M7 无机扩展固相，M8 有机扩展固相，M9 金属–有机扩展固相，M10 复合与杂化材料，M11 材料类型未指定。
+- 材料研发任务为 T1 组分与结构设计，T2 合成路线与条件优化，T3 加工成型，T4 结构表征与成分分析，T5 性能预测与方法评价，T6 机理解析与失效诊断，T7 构效关系与规律检验，T8 迭代优化与闭环决策，T9 应用验证与服役评估。
 
-If an expert authoring prototype applies, record its T01–T13 ID in `authoring/README.md`. These IDs refer to the authoring prototypes for evidence sources and task designs.
+如果使用了某一类专家出题原型，在 `authoring/README.md` 里填写 T01–T13 的原型编号。这套编号对应出题方式。
 
-## Validate the evaluation package
+## 提交前验证
 
-1. Trace every required scientific result to the same-version reference solution and to evidence the verifier can check. Explain tolerances, equivalent results and any limits on interpretation in the rubric.
-2. Build the agent and verifier environments, inspect the agent-visible files and mounts, and run the verifier in the target environment. Check that a credible reference submission receives `1`, an empty submission receives `0`, and a well-formed answer with a materially wrong scientific result receives `0`. Check applicable tolerance boundaries, valid alternatives and shortcuts. Retain the actual rewards and logs with the task version.
-3. Inspect the shortest route to a pass. Check for leaked answers in file names, source materials, logs, tools and visible mappings. Verify that plausible but unsupported claims cannot satisfy the required checks.
-4. Keep the reference trajectory, hidden truth and review evidence private during evaluation. Stage the complete package for the evaluator using the repository's Harbor build command. Distribute only the agent-facing files and approved resources to solvers.
+1. 核对每项必检结果能否追溯到同版本参考解，并由判分程序按独立证据验证。在评分规则中写明容差、等价答案和结论适用范围。
+2. 构建智能体与判分环境，核对智能体能看到的文件和挂载内容，在目标环境里试跑。参考答卷应得 `1`，空答卷应得 `0`，格式正确但核心科学结论错误的答卷也应得 `0`。有容差边界、等价解或可能抄到答案的情况时也要验证。保存实际得分、日志和题包版本。
+3. 排查能直接得分的捷径。检查文件名、数据源、日志、工具及可见的编号映射，确认它们没有透露答案。没有证据支持的结论应无法通过必检项。
+4. 使用仓库根目录说明中的命令打包给评测方。智能体只收到题面、环境和获准使用的资源。参考轨迹、隐藏真值和审核记录由评测方保管。

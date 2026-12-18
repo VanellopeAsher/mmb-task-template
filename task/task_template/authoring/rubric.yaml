@@ -1,14 +1,14 @@
-# Evaluator-only scoring contract. Replace placeholders for a submitted task.
+# 仅供评测方使用。提交前填写所有占位项。
 version: 1
 reward:
   pass: 1
   fail: 0
-  rule: All required checks must pass.
+  rule: 所有必检项均通过才得 1。
 required_checks:
   - scientific_result: REPLACE_WITH_THE_SCIENTIFIC_CLAIM_BEING_CHECKED
     artifact: /workspace/results/REPLACE_WITH_SCORED_FILE
     fields: [REPLACE_WITH_SCORED_FIELDS_OR_OUTPUT_COMPONENTS]
     acceptance: REPLACE_WITH_CHECK_AND_APPLICABLE_UNITS_TOLERANCE_OR_EQUIVALENT_RESULTS
     reference_evidence: REPLACE_WITH_SOURCE_AND_EVIDENCE_LOCATION
-# Fill in when the task has supporting artifacts or diagnostic scores.
+# 如有只用于说明或诊断的产物，请列在此处。
 unscored_outputs: []

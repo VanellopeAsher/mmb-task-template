@@ -1,40 +1,30 @@
-# MatterMysteryBench task template
+# MatterMysteryBench 题目提交模板
 
-This repository contains a **blank authoring template**, one engineering pilot (`task_example_01`), and five proposed examples (`task_example_02`–`task_example_06`). The five proposed examples follow the directory schema but are **not yet validated scientific evaluation tasks**. Their audit and release gates are recorded in `docs/examples_02_06_audit.md`.
+新题请从 [完整提交模板](task/task_template/README.md) 开始。若只提交初稿，可以使用 [初稿模板](initial_submit/initial_submit_template)，里面有题面、输入数据说明和求解脚本三个文件。
 
-The worked example has a published `answer.json` contract, a hidden correct answer, an executable oracle, and an independent objective verifier for its engineering pilot. It does **not** answer the original research question. `task/task_example_01/authoring/scientific_brief.md` preserves that question; `task/task_example_01/authoring/evidence/fc4_gap.md` records the missing fourth-order data and the resulting scientific acceptance gap. Simulated run records illustrate the historical pilot.
+| 完整题包中的路径 | 用途 |
+| --- | --- |
+| `task.toml` | 题目编号、分类、运行条件和产物路径 |
+| `problem.md` | 智能体看到的题面和答卷要求 |
+| `environment/` | 智能体可用的数据、工具和运行环境 |
+| `reference_solution/` | 评测方保管的专家解题轨迹、参考结果和生成脚本 |
+| `tests/` | 独立判分程序和私有判分数据 |
+| `authoring/` | 出题背景、来源、评分规则和复核记录 |
 
-## Layout and access
+## 打包给 Harbor
 
-| Path | Purpose | Agent access |
-| --- | --- | --- |
-| `task/task_template/task.toml` | Harbor metadata and resource limits | Harness |
-| `task/task_template/problem.md` | The sole, open-ended scientific problem description | Yes |
-| `task/task_template/environment/` | Per-task reproducible compute environment, data, and tools | Yes |
-| `task/task_template/solution/` | Standard expert trajectory and executable reference solution | No during evaluation |
-| `task/task_template/tests/` | Isolated, objective verification | No during evaluation |
-| `task/task_template/authoring/` | Rubric, provenance and validation evidence | Never |
-| `task/task_example_01/` | Worked scientific task with eight NIMS source datasets and a reference investigation | Role-dependent, as above |
-| `task/task_example_02_*/` through `task/task_example_06_*/` | Proposed examples for five additional discovery types; see the scientific audit before evaluation | Role-dependent, as above |
-| `initial_submit/initial_submit_template/` | Initial proposal: one-question description, input data inventory, and oracle | Authors only |
-| `runs/` | Agent trajectories and run artifacts | Evaluation pipeline |
+在仓库根目录执行下面的命令，把 `<task-id>` 替换成题目编号。输出位置需是一个尚未创建的目录。
 
-The task template directories and `runs/` have READMEs describing their intended contents. Directory READMEs are authoring documentation; mount only the materials authorized for the agent.
+```sh
+python scripts/build_harbor_task.py --source "task/<task-id>" --output "build/<task-id>"
+```
 
-The `initial_submit/initial_submit_template/` folder intentionally contains **only three files**: `problem.md`, `input_data_description.md`, and `solve.sh`. Copy this folder for an initial proposal before expanding it into a full task.
+脚本会从 `problem.md` 生成 Harbor 读取的 `instruction.md`，并将参考解放到打包目录的 `solution/`。已有题包中的 `solution/` 目录仍可直接打包。模板里的 `solve.sh` 和 `tests/test.sh` 需要按实际题目填写。
 
-## Authoring a task
+打包产物供评测方使用。向智能体发题时，只提供题面、运行环境和获准使用的资源。参考解、判分数据和审核材料由评测方私下保存。
 
-Use the [full submission template](task/task_template/README.md) to package a task with its scientific question, agent environment, same-version expert reference trajectory and independent verifier. The template specifies task-dependent deliverables and the evidence required to validate binary scoring.
+## 仓库里的样例
 
-The shell entry points deliberately fail until a real task is authored.
+`task_example_01` 是验证题包结构和运行流程的工程样例。它使用 NIMS 数据，原始科研问题和四阶数据缺口见 [科学背景](task/task_example_01/authoring/scientific_brief.md) 和 [数据核查](task/task_example_01/authoring/evidence/fc4_gap.md)。其余五个样例的验证范围见 [样例审核记录](docs/examples_02_06_audit.md)。`runs/` 存放运行记录，其中含模拟演示。
 
-## Harbor integration
-
-Harbor currently expects an `instruction.md` file for its standard task loader, whereas this MMB schema has one source of truth named `problem.md`. At packaging time, generate `instruction.md` from `problem.md` in a build/staging directory. The repository already contains Harbor's `solution/solve.sh`. The `task.toml` uses Harbor configuration keys plus free-form MMB metadata. Validate it against the installed Harbor version before an evaluation run. The blank-template `tests/test.sh` writes zero reward and exits nonzero until replaced.
-
-## Publication boundary
-
-For a live benchmark, keep `solution/`, `tests/`, and `authoring/` private until the intended evaluation release; a public GitHub repository cannot enforce the runtime access boundary.
-
-Harbor references: [task creation guide](https://github.com/harbor-framework/docs/blob/main/guides/creating-tasks.mdx), [configuration example](https://github.com/harbor-framework/terminal-bench/blob/main/docs/task-template.toml).
+Harbor 的接口要求参见 [任务创建指南](https://github.com/harbor-framework/docs/blob/main/guides/creating-tasks.mdx) 和 [配置示例](https://github.com/harbor-framework/terminal-bench/blob/main/docs/task-template.toml)。
