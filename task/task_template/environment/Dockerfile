@@ -8,6 +8,5 @@ WORKDIR /workspace
 # never copy solution/, tests/, or authoring/ into this image.
 COPY data/ /workspace/data/
 COPY tools/ /workspace/tools/
-COPY skills/ /workspace/skills/
 
 CMD ["bash"]
