@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Oracle entry point. Replace with task-specific steps that write answer.json.
+# Replace with the reference steps that produce the artifacts in problem.md.
 echo 'Reference solution has not been authored.' >&2
 exit 2

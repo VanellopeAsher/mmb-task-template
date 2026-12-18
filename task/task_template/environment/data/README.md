@@ -1,3 +1,3 @@
 # Input data
 
-Put the original experimental or computational inputs and necessary metadata here. For each dataset, record source, license, version, units, schema, preprocessing (if any), and a checksum. Do not put private verification evidence or answer keys here. Remove this README after replacing it with an equivalent data manifest if desired.
+For each agent-visible dataset, list its file path, scientific meaning, version, units, schema, ID mapping and conditions of use. Document any preprocessing relevant to interpretation. Put detailed source records and permissions in `authoring/provenance/` when they would reveal hidden labels or restricted sources. For tasks with a holdout or feedback service, explain the visible inputs and response schema here and keep withheld data outside the agent environment.

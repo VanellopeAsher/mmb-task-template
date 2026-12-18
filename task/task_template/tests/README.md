@@ -1,3 +1,7 @@
-# Objective verifier
+# Independent verifier
 
-`Dockerfile` isolates verifier dependencies from the agent environment. `test.sh` must read the declared `/workspace/results/answer.json`, compare its genuinely data-dependent scientific outputs with independent expectations using published tolerances, write a passing reward for the oracle, and write zero for wrong or missing answers. Test whether formula-only, source-log-only, and plausible shortcut responses can pass; remove any metric for which such a shortcut exists. Optional analysis text does not affect reward.
+Run `test.sh` in the separate verifier environment. Read the artifacts declared in `task.toml` at the paths specified in `problem.md`. Check the scientific results against the evidence and rule in `authoring/rubric.yaml`. Accept equivalent valid results and apply task-specific tolerances. For feedback tasks, use evaluator-controlled logs for checks that depend on actual tool calls or budget use.
+
+Write binary reward to `/logs/verifier/reward.txt`. Write `1` when all required checks pass and `0` for an incorrect, missing or malformed submission. Preserve diagnostic scores separately where useful. Keep private fixtures and verifier code in this directory, with access to the agent's submitted artifacts only as needed. Validate the reference submission, no submission and a well-formed scientific wrong answer against the same version. Use the recorded reward and logs to verify each case.
+
+The blank entry point writes `0` and exits nonzero so that an unfinished verifier is visible.

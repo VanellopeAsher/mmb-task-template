@@ -1,3 +1,3 @@
-# Independent evidence
+# Validation and review evidence
 
-Store author-only independent verification material, expected error ranges, and the conditions under which each check applies. Explain disagreements between independent sources. This folder supports calibration of `tests/test.sh` and the rubric; never copy it into the agent image.
+Record the frozen task version, environment, commands, artifact locations and actual rewards. Retain a valid submission, an empty submission and a well-formed scientific wrong answer that challenges a core result. Add relevant tolerance, equivalence and shortcut cases. Store independent evidence behind the expected results, including applicable conditions, uncertainty and how discrepancies were resolved. A fixture test establishes verifier behavior. Link the same-version reference trajectory and its run artifacts as evidence of solvability.

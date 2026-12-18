@@ -1,3 +1,3 @@
-# Reference solution
+# Reference solution files
 
-This author-only directory holds the task's correct `answer.json` and its executable oracle, `solve.sh`. The oracle must write `/workspace/results/answer.json` in the exact format published in `problem.md`; it should pass the independent verifier in `tests/`. Replace every placeholder before releasing a task. Extra source calculations or explanation may be included here when needed to substantiate the answer. Keep this directory unavailable to the evaluated Agent and the human baseline.
+Fill in `reference_solution.md` with the same-version expert trajectory. Use `solve.sh` as the Harbor Oracle entry point to reproduce the required artifacts under `/workspace/results/`. Include the scripts, configurations and documented run outputs needed for reproduction. A prewritten answer can be a verifier fixture. Evidence of solvability comes from a credible solve starting with the agent-visible inputs and tools.
