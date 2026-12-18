@@ -1,8 +1,0 @@
-weights:
-  explanation: 35
-  process_decision: 30
-  limitations: 10
-  prediction: 25
-scoring: fully_automatic
-scientific_reference: tests/evaluation_reference.json
-held_out_targets: tests/targets.json

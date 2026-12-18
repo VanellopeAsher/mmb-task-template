@@ -1,3 +1,0 @@
-# Problem
-
-{problem_description}
