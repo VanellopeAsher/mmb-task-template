@@ -31,7 +31,9 @@ If an expert authoring prototype applies, record its T01–T13 ID in `authoring/
 
 ## Validate the evaluation package
 
+Record the source for the expected results and link supporting outputs from the reference solution or the scoring rubric. Keep private files needed by the verifier in `tests/`. Evaluators can link review and run records from `authoring/README.md` or their private evaluation workspace. An extra directory for independent checks is optional when the task has files that need it.
+
 1. Trace every required scientific result to the same-version reference solution and to evidence the verifier can check. Explain tolerances, equivalent results and any limits on interpretation in the rubric.
-2. Build the agent and verifier environments, inspect the agent-visible files and mounts, and run the verifier in the target environment. Check that a credible reference submission receives `1`, an empty submission receives `0`, and a well-formed answer with a materially wrong scientific result receives `0`. Check applicable tolerance boundaries, valid alternatives and shortcuts. Retain the actual rewards and logs with the task version.
+2. Build the agent and verifier environments, inspect the agent-visible files and mounts, and run the verifier in the target environment. Check that a credible reference submission receives `1`, an empty submission receives `0`, and a well-formed answer with a materially wrong scientific result receives `0`. Check applicable tolerance boundaries, valid alternatives and shortcuts. Retain the actual rewards and logs under the same task version in the evaluator's records.
 3. Inspect the shortest route to a pass. Check for leaked answers in file names, source materials, logs, tools and visible mappings. Verify that plausible but unsupported claims cannot satisfy the required checks.
 4. Keep the reference trajectory, hidden truth and review evidence private during evaluation. Stage the complete package for the evaluator using the repository's Harbor build command. Distribute only the agent-facing files and approved resources to solvers.
