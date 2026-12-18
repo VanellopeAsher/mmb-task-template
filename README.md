@@ -10,7 +10,7 @@ The worked example has a published `answer.json` contract, a hidden correct answ
 | --- | --- | --- |
 | `task/task_template/task.toml` | Harbor metadata and resource limits | Harness |
 | `task/task_template/problem.md` | The sole, open-ended scientific problem description | Yes |
-| `task/task_template/environment/` | Per-task reproducible compute environment, data, tools, and optional skills | Yes |
+| `task/task_template/environment/` | Per-task reproducible compute environment, data, and tools | Yes |
 | `task/task_template/solution/` | Standard expert trajectory and executable reference solution | No during evaluation |
 | `task/task_template/tests/` | Isolated, objective verification | No during evaluation |
 | `task/task_template/authoring/` | Rubric, provenance and validation evidence | Never |
