@@ -1,5 +1,5 @@
-# Agent environment
+# 智能体运行环境
 
-Describe the exact environment available for the task. State how to open it, where the inputs are, how to invoke the tools, what access and compute limits apply, and how to write the deliverables. Pin versions and check required dependencies in the target environment. Use `data/` for inputs and their manifest and `tools/` for tool instructions and runnable interfaces. If a directory is omitted, update its `COPY` instruction in the Dockerfile.
+说明如何启动环境、在哪里读取输入、如何调用工具、有哪些权限和算力限制，以及如何写出答卷。固定软件版本，并在目标环境中确认依赖可用。
 
-Provide the data and tools a researcher needs to carry out and validate the work. Document the capabilities and limits of each tool so the agent can choose an approach. The same environment and access rules apply to the reference solve. Keep the contents of this directory safe to expose to the agent.
+`data/` 放输入数据及其清单，`tools/` 放工具说明和可调用的接口。如省略某个目录，同步删除 Dockerfile 中对应的 `COPY` 指令。写清每个工具能做什么、有什么限制，让智能体自行选择方法。参考解使用同一套数据和工具权限。这里的文件都应适合公开给智能体。

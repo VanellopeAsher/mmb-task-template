@@ -1,3 +1,3 @@
-# Scientific tools
+# 科研工具
 
-For each actually available tool, document its version, access method, invocation, input and output formats, and scientific or resource limitations. Include a neutral usage example where needed. For a simulation, document the starting conditions and runtime resources. For a feedback service, describe the query IDs, cost, budget, response fields and error behavior. Keep the holdout and authoritative query log on the evaluator side, with independent state for each run.
+逐项写清实际可用的工具版本、获取方式、调用命令、输入和输出格式，以及使用限制。需要时可给一个通用调用示例。模拟工具要说明起始条件和运行资源。反馈接口要说明查询编号、成本、预算、返回字段和错误处理。留出数据和正式查询日志由评测方保存，每次运行使用独立状态。

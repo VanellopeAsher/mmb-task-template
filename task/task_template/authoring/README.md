@@ -1,12 +1,12 @@
-# Private authoring record
+# 出题记录（仅供评测方）
 
-## Scientific scope
+## 科学背景
 
-- Research need and source: [What real research question is this based on, and why does it matter?]
-- Core judgment: [What scientific inference, comparison or decision does this task assess?]
-- Evidence and scope: [What supports that judgment within the provided data, tools and budget? What claims go beyond the available evidence?]
-- Expert authoring prototype: [T01–T13 ID, if applicable]
+- [题目源于什么真实科研需求？为什么值得研究？]
+- [题目考察哪项推断、比较或决策？]
+- [现有数据、工具和预算支持什么结论？哪些结论超出了证据范围？]
+- [如使用专家出题原型，填写 T01–T13 编号。]
 
-## Versioned review evidence
+## 复核记录
 
-Record the task ID and frozen version (commit SHA, package digest or equivalent), the target environment and the location of the corresponding reference run and verifier results. Use `provenance/` for source and licensing records, `rubric.yaml` for required checks, and `evidence/` for independent validation and review notes. If a task changes, record which claims or checks were affected and link the new evidence.
+记录题目编号、锁定版本（如 Git 提交号或题包哈希）、目标运行环境，以及对应的参考解运行记录和判分结果。数据来源及授权放在 `provenance/`，评分必检项写入 `rubric.yaml`，独立核验及复核记录放在 `evidence/`。修订题目后，标出受影响的结论或检查项，并附上重验记录。

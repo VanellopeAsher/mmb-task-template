@@ -1,13 +1,13 @@
-# [Scientific question]
+# [科学问题]
 
-[State the research system, decision or phenomenon to investigate, and the scientific result to deliver. Give the fixed conditions, constraints, units and comparison scope.]
+[写明研究对象、需要解释的现象或需要作出的判断，以及最终要交付的科学结果。给出固定条件、约束、单位和比较范围。]
 
-## Available evidence and tools
+## 可用数据和工具
 
-[Point to the visible files and tool instructions by path. Explain what can be computed or queried, the resource limits and any stopping condition. If using archived experiments, describe the feedback as historical replay and give the query rules and budget.]
+[列出可见数据文件和工具说明的路径。写清可以计算或查询什么，有多少资源，必要时说明何时停止。若使用历史实验回放，说明反馈来自已归档的实验，并写明查询规则和预算。]
 
-## Deliverables
+## 答卷要求
 
-[For each required output, give its exact path under `/workspace/results/`, file format (for example, `predictions.csv` or `decision.json`), required fields or structure, units, valid values and IDs. Specify tolerances, tie handling, equivalent forms, or how to report uncertainty, missing values or an inconclusive result where relevant.]
+[逐项列出必交产物在 `/workspace/results/` 下的完整路径、格式（如 `predictions.csv` 或 `decision.json`）、必填字段、单位、合法取值及编号规则。按需说明容差、并列、等价答案、缺失数据、不确定性或无法判定时的填写方式。]
 
-[Identify any optional supporting artifacts and any evidence that must accompany the scientific conclusion. Keep the intended reference route in the evaluator package.]
+[说明哪些材料可选，哪些证据必须随科学结论一并提交。专家解题步骤写在评测方保管的参考解中。]
