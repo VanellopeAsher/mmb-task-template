@@ -1,14 +1,14 @@
-# Author-only scoring specification. Replace every placeholder for a real task.
+# Evaluator-only scoring contract. Replace placeholders for a submitted task.
 version: 1
-artifact: /workspace/results/answer.json
 reward:
   pass: 1
   fail: 0
-  rule: REPLACE_WITH_OBJECTIVE_PASS_CONDITION
-scored_outputs:
-  - name: REPLACE_WITH_DATA_DEPENDENT_SCIENTIFIC_OBSERVABLE
-    units: REPLACE_WITH_UNITS_OR_DIMENSIONLESS
-    tolerance: REPLACE_WITH_JUSTIFIED_TOLERANCE
-    reference_source: REPLACE_WITH_INDEPENDENTLY_RECOMPUTED_EVIDENCE
-    shortcut_audit: REPLACE_WITH_TEST_SHOWING_NO_FORMULA_OR_SOURCE_COPY_SHORTCUT
-unscored_optional: [analysis]
+  rule: All required checks must pass.
+required_checks:
+  - scientific_result: REPLACE_WITH_THE_SCIENTIFIC_CLAIM_BEING_CHECKED
+    artifact: /workspace/results/REPLACE_WITH_SCORED_FILE
+    fields: [REPLACE_WITH_SCORED_FIELDS_OR_OUTPUT_COMPONENTS]
+    acceptance: REPLACE_WITH_CHECK_AND_APPLICABLE_UNITS_TOLERANCE_OR_EQUIVALENT_RESULTS
+    reference_evidence: REPLACE_WITH_SOURCE_AND_EVIDENCE_LOCATION
+# Fill in when the task has supporting artifacts or diagnostic scores.
+unscored_outputs: []

@@ -1,3 +1,3 @@
 # Provenance
 
-Record original papers and dataset sources, acquisition dates, licenses, checksums, processing steps, scripts, and version history. Keep a trace from every agent-visible input and verifier datum to its source. Do not assume a citation alone establishes that a derived dataset is correct.
+For the inputs and verifier evidence, record the original source or acquisition record, version or checksum, license or permission, and preprocessing or anonymization steps. Identify which records are measurements, simulation outputs, literature values or synthetic references. Record which files and source links are safe to expose, and keep holdouts, answer-revealing mappings and restricted sources private.

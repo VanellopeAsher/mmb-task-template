@@ -3,24 +3,20 @@ schema_version = "1.0"
 artifacts = ["/workspace/results/"]
 
 [task]
-name = "mattermysterybench/task_REPLACE_WITH_UNIQUE_TASK_ID"
+name = "mattermysterybench/REPLACE_WITH_UNIQUE_TASK_ID"
 description = "REPLACE_WITH_SCIENTIFIC_QUESTION_SUMMARY"
 authors = []
 keywords = []
 
 [metadata]
-task_id = "REPLACE_WITH_UNIQUE_TASK_ID" # MMB catalog identifier; match directory name.
+task_id = "REPLACE_WITH_UNIQUE_TASK_ID" # Match the task directory name.
 domain = "REPLACE_WITH_SCIENTIFIC_DOMAIN"
 field = "REPLACE_WITH_FIELD"
 subfield = "REPLACE_WITH_SUBFIELD"
 tags = []
-
-# Human baseline protocol. Set the per-task limit before recruiting experts.
-[metadata.human_baseline]
-expert_count = 5
-time_limit_hours = 8
-environment_path = "environment/"
-human_hard_rule = "all_five_experts_unsolved"
+# Use all applicable codes listed in README.md.
+material_types = []
+research_tasks = []
 
 [verifier]
 timeout_sec = 600.0
@@ -38,4 +34,4 @@ cpus = 2
 memory_mb = 4096
 storage_mb = 10240
 gpus = 0
-network_mode = "none" # Review task needs and Harbor version before changing.
+network_mode = "no-network" # Review access needs against the target harness.
